@@ -12,7 +12,15 @@
 			"gallery": "https://api.mcp.github.com",
 			"version": "1.0.31"
 		},
-		"MyMcpServer": {
+		"ViktorTat.MyMcpServer": {
+			"type": "stdio",
+			"command": "dnx",
+			"args": ["ViktorTat.MyMcpServer@0.1.0-beta", "--yes"],
+			"env": {
+				"WEATHER_CHOICES": "${input:weather_choices}"
+			}
+		},
+		"MyMcpServer2": {
       		"type": "stdio",
       		"command": "dotnet",
       		"args": [
@@ -23,7 +31,7 @@
 			"env": {
 				"WEATHER_CHOICES": "sunny,humid,freezing"
 			}			
-		},
+		},  		
 		"microsoftdocs/mcp": {
 			"type": "http",
 			"url": "https://learn.microsoft.com/api/mcp",
@@ -37,6 +45,11 @@
 			"type": "promptString",
 			"description": "API key for authentication",
 			"password": true
+		},
+		{
+			"id": "weather_choices",
+			"type": "promptString",
+			"description": "Comma separated list of weather descriptions to randomly select."
 		}
 	]
 }
