@@ -26,7 +26,7 @@
       		"args": [
 				"run",
 				"--project",
-				"MyMcpServer.csproj"
+				"MyMcpServer/MyMcpServer.csproj"
 			],
 			"env": {
 				"WEATHER_CHOICES": "sunny,humid,freezing"

@@ -2,12 +2,12 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
   "description": "MyMcpServer MCP server configuration",
   "name": "io.github.viktortat/MyMcpServer",
-  "version": "0.1.2-beta",
+  "version": "0.1.3-beta",
   "packages": [
     {
       "registryType": "nuget",
       "identifier": "viktortat-MyMcpServer",
-      "version": "0.1.2-beta",
+      "version": "0.1.3-beta",
       "transport": {
         "type": "stdio"
       },
