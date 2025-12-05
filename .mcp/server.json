@@ -1,0 +1,34 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
+  "description": "MyMcpServer MCP server configuration",
+  "name": "io.github.viktortat/MyMcpServer",
+  "version": "0.1.0-beta",
+  "packages": [
+    {
+      "registryType": "nuget",
+      "identifier": "viktortat-MyMcpServer",
+      "version": "0.1.0-beta",
+      "transport": {
+        "type": "stdio"
+      },
+      "packageArguments": [],
+      "environmentVariables": [
+        {
+          "name": "WEATHER_CHOICES",
+          "value": "{weather_choices}",
+          "variables": {
+            "weather_choices": {
+              "description": "Comma separated list of weather descriptions to randomly select.",
+              "isRequired": true,
+              "isSecret": false
+            }
+          }
+        }
+      ]      
+    }
+  ],
+  "repository": {
+    "url": "https://github.com/viktortat/MyMcpServer",
+    "source": "github"
+  }
+}
