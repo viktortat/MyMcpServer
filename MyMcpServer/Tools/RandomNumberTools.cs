@@ -1,6 +1,3 @@
-using System.ComponentModel;
-using ModelContextProtocol.Server;
-
 /// <summary>
 /// Sample MCP tools for demonstration purposes.
 /// These tools can be invoked by MCP clients to perform various operations.
@@ -16,22 +13,18 @@ internal class RandomNumberTools
         return Random.Shared.Next(min, max);
     }
 
-    [McpServerTool]
-    [Description("Describes random weather in the provided city.")]
-    public string GetCityWeather(
-        [Description("Name of the city to return weather for")] string city)
+    [McpServerTool, Description("A tool that echoes back the input message")]
+    public static string Echo(
+      [Description("The message to echo back")] string message,
+      [Description("Whether to uppercase the message")] bool uppercase =
+false)
     {
-        // Read the environment variable during tool execution.
-        // Alternatively, this could be read during startup and passed via IOptions dependency injection
-        var weather = Environment.GetEnvironmentVariable("WEATHER_CHOICES");
-        if (string.IsNullOrWhiteSpace(weather))
+        if (string.IsNullOrEmpty(message))
         {
-            weather = "balmy,rainy,stormy";
+            return "No message provided";
         }
 
-        var weatherChoices = weather.Split(",");
-        var selectedWeatherIndex =  Random.Shared.Next(0, weatherChoices.Length);
-
-        return $"The weather in {city} is {weatherChoices[selectedWeatherIndex]}.";
+        var result = uppercase ? message.ToUpper() : message;
+        return $"Echo: {result}";
     }
 }

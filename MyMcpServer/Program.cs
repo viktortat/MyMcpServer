@@ -9,6 +9,8 @@ builder.Logging.AddConsole(o => o.LogToStandardErrorThreshold = LogLevel.Trace);
 builder.Services
     .AddMcpServer()
     .WithStdioServerTransport()
-    .WithTools<RandomNumberTools>();
+    .WithToolsFromAssembly();
+    //.WithTools<RandomNumberTools>()
+    //.WithTools<WeatherTools>();
 
 await builder.Build().RunAsync();
